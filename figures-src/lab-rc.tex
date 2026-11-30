@@ -1,0 +1,13 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{circuitikz}
+\begin{document}
+\begin{circuitikz}[american, font=\small]
+  \draw (0,0) to[battery1, l=$3\ \mathrm{V}$] (0,3)
+        to[push button, l=switch] (2,3)
+        to[R, l=$33\ \Omega$] (4.5,3) -- (6.5,3);
+  \draw (4.5,3) to[R, l_=$100\ \Omega$] (4.5,0);
+  \draw (6.5,3) to[rmeter, t=A] (6.5,1.7) to[C, l_=$470\ \mu\mathrm{F}$, *-*] (6.5,0);
+  \draw (6.5,0) -- (0,0);
+  \draw (6.5,1.7) -- (8.3,1.7) to[rmeter, t=V] (8.3,0) -- (6.5,0);
+\end{circuitikz}
+\end{document}

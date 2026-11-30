@@ -1,0 +1,36 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[scale=1,>=latex,line cap=round,font=\small]
+  % laser
+  \draw[thick] (-4.2,-0.25) rectangle (-2.8,0.25);
+  \node at (-3.5,0) {laser};
+  % lens
+  \draw[thick] (-2.2,-0.45) .. controls (-2.05,0) .. (-2.2,0.45);
+  \draw[thick] (-2.2,-0.45) .. controls (-2.35,0) .. (-2.2,0.45);
+  \node[below] at (-2.2,-0.5) {lens};
+  % beam splitter at origin
+  \draw[very thick] (-0.45,-0.45) -- (0.45,0.45);
+  \node[below right,align=left] at (0.25,-0.05) {beam\\splitter};
+  % M1 movable (right)
+  \draw[very thick] (2.8,-0.55) -- (2.8,0.55);
+  \draw (2.8,-0.55) rectangle (2.95,0.55);
+  \node[right] at (2.95,0) {$M_1$ (movable)};
+  \draw[<->] (2.85,-0.8) -- (3.6,-0.8) node[midway,below] {$d_m$};
+  % M2 fixed (top)
+  \draw (-0.55,2.5) rectangle (0.55,2.65);
+  \node[above] at (0,2.65) {$M_2$ (adjustable)};
+  % screen (bottom)
+  \draw[thick] (-0.7,-2.6) -- (0.7,-2.6);
+  \node[below] at (0,-2.6) {screen};
+  % beams
+  \draw[->] (-2.8,0) -- (-1.2,0);
+  \draw (-1.2,0) -- (0,0);
+  \draw[->] (0,0.06) -- (1.6,0.06); \draw (1.6,0.06) -- (2.8,0.06);
+  \draw[->] (2.8,-0.06) -- (1.2,-0.06);
+  \draw[->] (0,0) -- (0,1.4); \draw (0,1.4) -- (0,2.5);
+  \draw[->] (-0.06,2.5) -- (-0.06,1.2); \draw (-0.06,1.2) -- (-0.06,0);
+  \draw[->] (0,0) -- (0,-1.5); \draw (0,-1.5) -- (0,-2.6);
+\end{tikzpicture}
+\end{document}

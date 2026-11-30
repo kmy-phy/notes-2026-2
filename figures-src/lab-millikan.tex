@@ -1,0 +1,27 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=latex,line cap=round,font=\small]
+  % left: falling, no field
+  \begin{scope}
+    \fill[black!15] (0,0) circle (0.3); \draw[thick] (0,0) circle (0.3);
+    \draw[->,thick] (0,-0.3) -- (0,-1.6) node[below] {$mg$};
+    \draw[->,thick] (0,0.3) -- (0,1.6) node[above] {$kv_f$};
+    \draw[->] (0.7,0.5) -- (0.7,-0.5) node[right,pos=0.5] {$v_f$};
+    \node at (0,-2.5) {no field};
+  \end{scope}
+  % right: rising in field
+  \begin{scope}[xshift=4cm]
+    \draw[thick] (-1.3,2.3) -- (1.3,2.3) node[right] {$+$};
+    \draw[thick] (-1.3,-2.2) -- (1.3,-2.2) node[right] {$-$};
+    \fill[black!15] (0,0) circle (0.3); \draw[thick] (0,0) circle (0.3);
+    \draw[->,thick] (0,0.3) -- (0,1.8) node[above] {$qE$};
+    \draw[->,thick] (-0.12,-0.3) -- (-0.12,-1.4) node[below left,xshift=4pt] {$mg$};
+    \draw[->,thick] (0.12,-0.3) -- (0.12,-1.0) node[below right,xshift=-4pt] {$kv_r$};
+    \draw[->] (0.75,-0.5) -- (0.75,0.5) node[right,pos=0.5] {$v_r$};
+    \draw[->,black!60] (-1.0,1.4) -- (-1.0,0.4) node[left,pos=0.5,black] {$E$};
+    \node at (0,-2.6) {field on, $E=V/d$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
