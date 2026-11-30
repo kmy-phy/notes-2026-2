@@ -679,6 +679,8 @@ $$
 L^2 f = \lambda f, \qquad L_z f = \mu f .
 $$
 
+Such an $f$ exists because $[L^2, L_z] = 0$ (Proposition 6.2.4): "can be measured at the same time" means, mathematically, "has common eigenfunctions". We do not know what $f$ looks like, and we will never need to. All we use is that an operator acting on its eigenfunction returns a constant times the same function, and we call these constants $\lambda$ and $\mu$. Angular momentum is a physical quantity that exists already in classical mechanics, so its operators are Hermitian and $\lambda, \mu$ are real.
+
 ### 2. Ladder operators
 
 !!! note "Definition 6.3.1 (Ladder operators)"
@@ -687,6 +689,8 @@ $$
     $$
 
     Compare the harmonic oscillator, $\hat H = \frac{1}{2m}\left[\hat p^2 + (m\omega x)^2\right]$, which was factored into $\hat a_\pm$.
+
+$L_+$ is the **raising** operator and $L_-$ the **lowering** operator. This is a definition, so there is nothing to derive; the reason for this choice is the following. Taking $L_z$ out of $L^2$ leaves $L^2 - L_z^2 = L_x^2 + L_y^2$, a sum of two squares. For numbers $a^2 + b^2 = (a + ib)(a - ib)$; for operators the order of the factors matters, so extra terms appear, exactly as for $\hat a_\pm$ with the oscillator. We follow the same route: factor, and then deal with the extra terms (§3 below).
 
 !!! abstract "Proposition 6.3.2"
     $$
@@ -718,7 +722,14 @@ $$
 
     the eigenvalue of $L_z$ changes by $\pm\hbar$. $\square$
 
-So applying a ladder operator to one eigenfunction gives another. The eigenvalue of $L^2$ stays fixed while that of $L_z$ moves in steps of $\hbar$. It cannot grow forever: $\langle L_z^2\rangle \le \langle L^2\rangle = \lambda$. As with $\hat a_-\psi_0 = 0$ for the oscillator, there must be a top and a bottom rung.
+In the first line of the proof the order of $L_\pm$ and $\lambda$ may be exchanged only because $\lambda$ is a number; two operators cannot be reordered at will. This is the same step as for the oscillator, where $\hat a_\pm\psi$ was again an eigenfunction of $\hat H$.
+
+So applying a ladder operator to one eigenfunction gives another. The eigenvalue of $L^2$ stays fixed while that of $L_z$ moves in steps of $\hbar$.
+
+!!! warning "The eigenvalue of $L^2$ does not change"
+    This is where the analogy with the oscillator breaks. There each $\hat a_+$ raised the energy by $\hbar\omega$. Here, however many times $L_+$ or $L_-$ is applied, the eigenvalue of $L^2$ stays $\lambda$; only that of $L_z$ moves, by $\pm\hbar$ per step, just as the oscillator's energy did.
+
+*Can the eigenvalue of $L_z$ grow forever?* No. Mathematically nothing stops us from applying $L_+$ a hundred or a thousand times, and for the oscillator, whose energy has no upper bound, that is fine. Here the total $L^2$ is fixed, so $L_x^2 + L_y^2 = L^2 - L_z^2$ would eventually become negative. That could only happen if $L_x$ and $L_y$ were imaginary, but they are Hermitian operators of observable quantities, whose values are real. Hence $L_z^2 \le L^2$, i.e. $\langle L_z^2\rangle \le \langle L^2\rangle = \lambda$. As with $\hat a_-\psi_0 = 0$ for the oscillator, there must be a top and a bottom rung: lowering the bottom state, or raising the top state, must give zero, or it would not be the bottom (top).
 
 ### 3. Eigenvalues from the ladder
 
@@ -728,7 +739,7 @@ $$
 L_+ f_t = 0, \qquad L_- f_b = 0, \qquad L_z f_t = \hbar l\, f_t, \qquad L_z f_b = \hbar k\, f_b,
 $$
 
-where so far $l$ and $k$ are just real numbers. Expanding,
+where so far $l$ and $k$ are just real numbers. Nothing is assumed by writing the two eigenvalues as $\hbar l$ and $\hbar k$ rather than as arbitrary constants $c_1, c_2$: a constant can always be written as $\hbar$ times another constant. (We choose this form only because we already know the answer.) Expanding,
 
 $$
 L_\pm L_\mp = L_x^2 + L_y^2 \mp i[L_x, L_y] = L_x^2 + L_y^2 \pm \hbar L_z
@@ -736,7 +747,18 @@ L_\pm L_\mp = L_x^2 + L_y^2 \mp i[L_x, L_y] = L_x^2 + L_y^2 \pm \hbar L_z
 L^2 = L_\pm L_\mp + L_z^2 \mp \hbar L_z .
 $$
 
-Use the lower sign on $f_t$ and the upper sign on $f_b$:
+!!! warning "Correction to the worksheet"
+    The worksheet as printed has the signs in this expansion inconsistent; this was corrected in class. If the product is $L_\pm L_\mp = (L_x \pm iL_y)(L_x \mp iL_y)$, the cross terms give $\mp i[L_x, L_y] = \pm\hbar L_z$, as above. Written with the factors in the other order, the same identity reads
+
+    $$
+    L_\mp L_\pm = L_x^2 + L_y^2 \pm i[L_x, L_y] = L_x^2 + L_y^2 \mp \hbar L_z
+    \quad\Longrightarrow\quad
+    L^2 = L_\mp L_\pm \pm \hbar L_z + L_z^2 .
+    $$
+
+    Either form is correct as long as the order of the factors and the sign of the commutator term match: $L_-L_+$ always comes with $-\hbar L_z$ and $L_+L_-$ with $+\hbar L_z$. A quick check is $[L_+, L_-] = 2\hbar L_z$: the two products differ by exactly $2\hbar L_z$. From the line $L^2 = \cdots$ on, the worksheet is correct.
+
+Which order to use depends on the state it acts on. On $f_t$ we want $L_+$ to act **first**, since $L_+f_t = 0$ removes that term. With $L_+L_-$ instead, $L_-$ would act first, and $L_-f_t$ is a perfectly good state one rung lower, so we would learn nothing. Likewise on $f_b$ we want $L_-$ first. So use the lower sign on $f_t$ and the upper sign on $f_b$:
 
 $$
 \begin{aligned}
@@ -745,17 +767,31 @@ L^2 f_b &= (L_+L_- + L_z^2 - \hbar L_z) f_b = (0 + \hbar^2 k^2 - \hbar^2 k) f_b 
 \end{aligned}
 $$
 
-Both are the same eigenvalue $\lambda$, so $l(l+1) = k(k-1)$. Its roots are $k = -l$ and $k = l + 1$; the second would put the bottom above the top, so $k = -l$.
+Both are the same eigenvalue $\lambda$, since ladder operators never change the eigenvalue of $L^2$ and $f_t, f_b$ lie on the same ladder. (It is not strange that the top and the bottom have the same $L^2$: they differ in $L_z$, not in the total.) So $l(l+1) = k(k-1)$. Adding $\frac14$ to both sides completes the squares:
+
+$$
+\left(l + \tfrac12\right)^2 = \left(k - \tfrac12\right)^2
+\quad\Longrightarrow\quad
+k = -l \quad\text{or}\quad k = l + 1 .
+$$
+
+The second root is impossible. We reach $f_t$ from $f_b$ by raising in steps of $\hbar$, so the top eigenvalue $\hbar l$ must be larger than the bottom one $\hbar k$; $k = l + 1$ would put the bottom above the top. Hence $k = -l$.
 
 !!! abstract "Theorem 6.3.4"
     1. The eigenvalues of $L^2$ are $\hbar^2 l(l+1)$, so $|\vec L| = \sqrt{l(l+1)}\,\hbar$.
     2. The eigenvalues of $L_z$ are $m\hbar$ with $m = -l, -l+1, \dots, l-1, l$: maximum $l\hbar$, minimum $-l\hbar$.
     3. Going from $-l\hbar$ to $l\hbar$ in steps of $\hbar$ takes an integer number $N$ of steps, $2l = N$, so $l = 0, \frac12, 1, \frac32, \dots$
 
+The first statement holds for any eigenfunction, i.e. for any state of the hydrogen atom: the magnitude of the angular momentum, familiar from general physics, is quantized as $\sqrt{l(l+1)}\,\hbar$. The number $m$ in the second statement is the quantum number $m$ of the analytic method, the one in $P_l^m$, and $l$ plays the role of that $l$: the algebraic and the analytic results agree. (That this $l$, which we introduced ourselves through $L_z f_t = \hbar l f_t$, really is the $l$ of the Legendre functions is checked in §6.4.)
+
+Notice that we never found an eigenfunction. We do not know what $f$ looks like, and we did not need to: only measured values were computed, and the computation used nothing but arithmetic. This is the attitude of matrix mechanics. Heisenberg's matrix mechanics came a year before Schrödinger's wave mechanics; Schrödinger, who disliked this purely algebraic interpretation, developed the wave function as something real.
+
 !!! info "Remark — why still the analytic method?"
-    The algebraic method is convenient: it never needs the eigenfunctions. But it allows more than the analytic one. $l = 2$ gives $L_z = -2\hbar, -\hbar, 0, \hbar, 2\hbar$, and $l = 1.5$ gives $-1.5\hbar, -0.5\hbar, 0.5\hbar, 1.5\hbar$; both satisfy all the conditions above. The analytic method rules out half-integer $l$: $P_l^m$ is defined by differentiating $m$ times, so $m$ and $l$ must be integers, and $e^{im\phi}$ must be single-valued.
+    The algebraic method is convenient: it never needs the eigenfunctions. But it allows more than the analytic one. $l = 2$ gives $L_z = -2\hbar, -\hbar, 0, \hbar, 2\hbar$, and $l = 1.5$ gives $-1.5\hbar, -0.5\hbar, 0.5\hbar, 1.5\hbar$; both satisfy all the conditions above. The analytic method rules out half-integer $l$: $P_l$ is defined by differentiating $l$ times and $P_l^m$ by differentiating $m$ more times, so $l$ and $m$ must be integers ($l = 0, 1, 2, \dots$), and $e^{im\phi}$ must be single-valued. The algebraic method only asks that the smallest value be $-l\hbar$, the largest $+l\hbar$, and that one go from one to the other in steps of $\hbar$. Half-integers satisfy this too: for $l = \frac32$, $-\frac32\hbar \to -\frac12\hbar \to \frac12\hbar \to \frac32\hbar$.
 
     Where the analytic method does not apply, half-integer values do occur. **Spin** $\vec S$, which does not come out of the Schrödinger equation, has $s = \frac12$ for the electron. The Stern–Gerlach experiment, in which a beam of silver atoms splits into exactly two spots, can only be explained by a half-integer quantum number. (So can the fermion–boson distinction and the Pauli exclusion principle.)
+
+    The half-integer quantum number is the spin quantum number $m_s$; for the electron $s = \frac12$, and other particles have other values. Unlike $m_l$, which comes from the Schrödinger equation, $m_s$ comes only from this algebra. There is therefore no "spin wave function" to solve for, and spin has to be treated with matrix mechanics.
 
 <figure markdown>
   ![Vector model of angular momentum](images/qm-vectormodel.svg){ .tex-fig width="400" }
@@ -772,6 +808,8 @@ Both are the same eigenvalue $\lambda$, so $l(l+1) = k(k-1)$. Its roots are $k =
 ## 6.4 Combining the Analytic and Algebraic Methods
 
 <p class="lecture-tag">Chapter 6</p>
+
+In §6.3 the numbers $l$ and $k$ were introduced freely, as $L_z f_t = \hbar l f_t$ and $L_z f_b = \hbar k f_b$; nothing yet says that this $l$ is the $l$ of the analytic method. This section makes the connection. In lecture it was left as advanced self-study on the worksheet.
 
 ### 1. Spherical and Cartesian coordinates
 
