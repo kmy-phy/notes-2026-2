@@ -23,13 +23,13 @@ These notes cover the whole course: everything examined in the midterm and in th
     - *Chapter 6 (final):* quantum mechanics in three dimensions, limited to the hydrogen atom: separation of variables in spherical coordinates, the Legendre and associated Legendre equations, spherical harmonics, and angular momentum treated algebraically. The radial equation is not covered.
 - **Part II — Special relativity**, in two halves, both based on my lecture notes.
     - *Relativity I (midterm, §1–5):* the Lorentz transformation as a rotation, causality and spacetime diagrams, the twin paradox, four-vectors, and collisions.
-    - *Relativity II (final, §6–11):* divergence, curl and the invariance of charge, Maxwell's equations and the speed of light, the composition of velocities, Bell's spaceship paradox, the relativity of electric and magnetic forces, and relativistic force.
+    - *Relativity II (final, §6–12):* divergence, curl and the invariance of charge, Maxwell's equations and the speed of light, the composition of velocities, Bell's spaceship paradox, the relativity of electric and magnetic forces, relativistic force, and Born rigid motion and the Rindler horizon.
 
 Figures have been redrawn, and each chapter opens with the notation it uses. Chapters 5 and 6 each end with a short list of what past midterms and finals asked.
 
 ## How these notes are organised
 
-Part I keeps the worksheets' section numbers (§5.0–§5.11, §6.0–§6.4), and numbered items are counted within each section, so **Theorem 6.3.4** is the fourth numbered item of §6.3. Part II is numbered by its own sections, §1–11, running on from Relativity I into Relativity II.
+Part I keeps the worksheets' section numbers (§5.0–§5.11, §6.0–§6.4), and numbered items are counted within each section, so **Theorem 6.3.4** is the fourth numbered item of §6.3. Part II is numbered by its own sections, §1–12, running on from Relativity I into Relativity II.
 
 !!! note "Definition"
     A new term, with the term itself in **bold**.
@@ -86,5 +86,6 @@ A proof begins with *Proof.* and ends with $\square$.
 - [<span>Length Contraction and Bell's Spaceship Paradox</span><span class="n">9</span>](sr2.md#9-length-contraction-and-bells-spaceship-paradox)
 - [<span>Electric and Magnetic Forces in Different Frames</span><span class="n">10</span>](sr2.md#10-electric-and-magnetic-forces-in-different-frames)
 - [<span>Relativistic Force and Hyperbolic Motion</span><span class="n">11</span>](sr2.md#11-relativistic-force-and-hyperbolic-motion)
+- [<span>Born Rigid Motion and the Rindler Horizon</span><span class="n">12</span>](sr2.md#12-born-rigid-motion-and-the-rindler-horizon)
 
 </div>

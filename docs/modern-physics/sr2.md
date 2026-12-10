@@ -10,7 +10,7 @@ title: "Part II — Special Relativity II (final range)"
 
 <p class="source-note">Lecture notes, final range · <a class="pdf-link" href="notes.pdf" download="Modern-Physics-Relativity-II.pdf">This part as PDF</a></p>
 
-**In this part.** Starting from divergence and curl, Maxwell's equations predict electromagnetic waves travelling at $c$ in every frame. From this follow the composition of velocities, Bell's spaceship paradox, the frame-dependence of electric and magnetic forces, and finally force and constant proper acceleration. Sections 1–5 are in [Special Relativity I](../sr1/).
+**In this part.** Starting from divergence and curl, Maxwell's equations predict electromagnetic waves travelling at $c$ in every frame. From this follow the composition of velocities, Bell's spaceship paradox, the frame-dependence of electric and magnetic forces, force and constant proper acceleration, and finally Born rigid motion and the Rindler horizon. Sections 1–5 are in [Special Relativity I](../sr1/).
 
 !!! quote "Conventions used in this part."
     - $S$ is the lab frame. A primed frame $S'$ moves relative to $S$ with velocity $v$ along $x$; $\beta = v/c$.
@@ -465,4 +465,121 @@ For $a_0^2t^2/c^2 \ll 1$, $x \approx X\left(1 + \dfrac{a_0^2t^2}{2c^2}\right) + 
 To find the asymptotes, let $x$ and $ct$ go to infinity. Then $X^2$ is negligible next to $(x - C)^2$ and $c^2t^2$, so $x - C \approx \pm ct$. The worldline approaches these light lines without ever reaching them, like a horizon. If $C = 0$ the picture is only shifted, and the asymptotes are the light cone $x = \pm ct$ through the origin.
 
 !!! info "Remark — what comes next"
-    This finishes the particle. The next lecture turns to a rigid body made of such particles. It asks what is needed for the body to accelerate while keeping its proper length $L_0$; in Bell's paradox this means the string does not break. It then compares the Rindler horizon with the event horizon of a black hole.
+    This finishes the particle. Section 12 turns to a rigid body made of such particles. It asks what is needed for the body to accelerate while keeping its proper length $L_0$; in Bell's paradox this means the string does not break. It then compares the Rindler horizon with the event horizon of a black hole.
+
+---
+
+## 12 Born Rigid Motion and the Rindler Horizon
+
+So far the accelerating object was a point, a zero-dimensional particle. Now we take a **rigid body**: a body made of infinitely many small **elements**, each of which moves like the particles of §11, put together so that its shape never changes. An ideal rigid body does not stretch or shrink at all. Probably no such body exists; even a diamond would not satisfy the condition exactly. We nevertheless ask how such a body would have to move. The answer, the Rindler horizon, turns out to have the same mathematical form as the event horizon around a black hole.
+
+### Conditions for rigid motion
+
+Take a rigid body of proper length $L_0$ and divide it into small elements, numbered $1, 2, 3, \dots$; each element is treated as a particle. As an element accelerates its velocity changes at every moment, and at each moment we choose its instantaneous rest frame $S'$.
+
+!!! note "Definition 12.1 (Born rigid motion)"
+    A body moves **rigidly** (keeps its proper length $L_0$ while accelerating) if
+
+    1. in the instantaneous rest frame of any element, every other element has velocity $0$;
+    2. on a line of simultaneity of that frame, the distances between the elements do not change.
+
+Condition 1 is the essential one. If it holds, then in the rest frame of element 1 the elements 2, 3, … are at rest at every moment, so the distances between them cannot change, and condition 2 follows. Condition 2 is stated separately because the argument below works with lines of simultaneity.
+
+### Time axis, space axis and the centre of the hyperbola
+
+Let a particle move with constant proper acceleration $a_0$; by §11 its worldline is the hyperbola $(x - C)^2 - c^2t^2 = X^2$, $X = c^2/a_0$. Fix an event $(x_1, ct_1)$ on it.
+
+**The tangent is the time axis.** For an object moving uniformly, the time axis of its rest frame lies along its worldline. Here the velocity changes, so the time axis $ct'$ of the instantaneous rest frame $S'$ at $(x_1, ct_1)$ is the tangent to the worldline there. Its slope in the $(x, ct)$ plane is $\dfrac{d(ct)}{dx}$.
+
+**The space axis is the line of simultaneity.** In a Minkowski diagram the time axis of $S'$ tilts toward the light line by some angle and the space axis tilts toward it by the same angle, so the two are mirror images in the $45^\circ$ light line. Reflection in that line swaps $x$ and $ct$, so the space axis $x'$ has the reciprocal slope:
+
+$$
+\frac{dx}{d(ct)} = \frac1c\frac{dx}{dt} = \frac{v_1}{c} = \beta_1 ,
+$$
+
+the velocity of the particle at that instant. The $x'$-axis is also the line of simultaneity of $S'$: every event on it happens at the same time in $S'$.
+
+Differentiating the worldline with respect to $t$,
+
+$$
+2(x - C)\frac{dx}{dt} - 2c^2t = 0 ,
+\qquad\text{so}\qquad
+\left.\frac{dx}{d(ct)}\right|_{(x_1,\,ct_1)} = \frac{ct_1}{x_1 - C} .
+$$
+
+The right-hand side is the slope of the line joining $(C, 0)$ and $(x_1, ct_1)$.
+
+!!! abstract "Proposition 12.2"
+    At every event of a worldline of constant proper acceleration, the line of simultaneity of the instantaneous rest frame passes through the centre $(C, 0)$ of the hyperbola. Its slope is the velocity $\beta$ at that event.
+
+<figure markdown>
+  ![Time axis and line of simultaneity](images/rel-rindler-axes.svg){ .tex-fig width="300" }
+  <figcaption markdown="span">Figure 12.1. At $(x_1, ct_1)$ the tangent is the time axis $ct'$ of the instantaneous rest frame. Its mirror image in the light line is the space axis $x'$, the line of simultaneity, and it passes through the centre $(C, 0)$.</figcaption>
+</figure>
+
+### All elements share one centre
+
+Take two elements of the body, each with constant proper acceleration. Their worldlines are hyperbolas
+
+$$
+(x - C_1)^2 - c^2t^2 = X_1^2, \qquad (x - C_2)^2 - c^2t^2 = X_2^2 ,
+$$
+
+with centres $(C_1, 0)$ and $(C_2, 0)$. A priori there is no reason for the centres to be equal, so we keep them different and show that rigidity forces $C_1 = C_2$.
+
+At an event $(x_1, ct_1)$ of element 1 with $t_1 \ne 0$, the line of simultaneity is, by Proposition 12.2,
+
+$$
+ct = \beta_1(x - C_1), \qquad \beta_1 = \frac{ct_1}{x_1 - C_1} .
+$$
+
+It meets the worldline of element 2 at an event $(x_2, ct_2)$, so $ct_2 = \beta_1(x_2 - C_1)$. Repeating the computation of Proposition 12.2 for element 2, its velocity there is
+
+$$
+\beta_2 = \frac{ct_2}{x_2 - C_2} = \beta_1\,\frac{x_2 - C_1}{x_2 - C_2} .
+$$
+
+By condition 1 the two elements must be at rest relative to each other on this line of simultaneity, that is $\beta_2 = \beta_1$. Since $\beta_1 \ne 0$, this means $\dfrac{x_2 - C_1}{x_2 - C_2} = 1$, so $C_1 = C_2$. The line joining the common centre to $(x_2, ct_2)$ is then also the $x'$-axis, the line of simultaneity, of element 2, and its slope is $\beta_2$.
+
+<figure markdown>
+  ![Two elements with different centres](images/rel-born-centres.svg){ .tex-fig width="340" }
+  <figcaption markdown="span">Figure 12.2. Elements 1 and 2 with centres $C_1 \ne C_2$. The line of simultaneity of element 1 at $(x_1, ct_1)$ passes through $C_1$; where it meets worldline 2 the velocity of element 2 is $ct_2/(x_2 - C_2)$, which differs from $\beta_1$. The elements are not at rest relative to each other.</figcaption>
+</figure>
+
+Conversely, if every element has the same centre $(C, 0)$, a line $ct = \beta(x - C)$ through the centre meets every worldline at an event where that element's velocity is $\beta$, so all elements are at rest in a common frame. The interval from $(C, 0)$ to any event on the hyperbola of element $k$ is $(x - C)^2 - c^2t^2 = X_k^2$. Two events on a common line of simultaneity have the same $t'$, so in that frame element $k$ is at distance $X_k$ from the centre. The distance between elements $j$ and $k$ is therefore always $X_k - X_j$, which is condition 2.
+
+!!! abstract "Theorem 12.3 (Born rigid motion)"
+    A rigid body accelerates while keeping its proper length $L_0$ if and only if the hyperbolic worldlines of all its elements have the same centre. This common centre is the **Rindler horizon**. An element at distance $X$ from it has proper acceleration
+
+    $$
+    a = \frac{c^2}{X} .
+    $$
+
+Each element therefore has a different proper acceleration, depending on its position: the elements nearer the horizon accelerate harder. The distance $X$ and the acceleration $a$ are not independent variables; each is a function of the other. Once the reference point (the horizon) is fixed, the distance of each element from it is fixed, and with it that element's proper acceleration. A body whose elements move in this way accelerates without changing its proper length $L_0$: it satisfies Born's condition for rigid motion.
+
+### Bell's paradox revisited
+
+In Bell's spaceship paradox (§9) the two ships carried out the same acceleration programme. Their worldlines are therefore congruent hyperbolas shifted by $L_0$, with different centres, $C_1 \ne C_2$. On a line of simultaneity of the rear ship, the front ship's velocity differs from the rear ship's, so in the rear ship's rest frame the front ship is not at rest, and the proper distance between them cannot stay constant. That is why the thread between them breaks.
+
+| motion | centres | proper distance |
+|---|---|---|
+| Born rigid motion | $C_1 = C_2$ | constant, $L_0$ |
+| Bell's spaceships | $C_1 \ne C_2$ | grows, the thread breaks |
+
+### The Rindler horizon
+
+Let $(C, 0)$ be the common centre of all the elements of the body. The asymptote $x - C = ct$ through it is the worldline of a photon, at $45^\circ$. The Rindler horizon is in fact not only the centre but this whole boundary line.
+
+!!! abstract "Proposition 12.4"
+    No signal emitted from an event on or beyond the horizon, that is with $ct \ge x - C$, ever reaches the accelerating body, even if the signal is light.
+
+!!! success "Proof"
+    The fastest signal toward the body is light moving in the $+x$ direction. Emitted at $(x_e, ct_e)$, it follows $x = x_e + c(t - t_e)$, so $x - C - ct = x_e - C - ct_e \le 0$ at all times. An element with $X > 0$ is at $x - C = \sqrt{X^2 + c^2t^2} > ct$. The light is therefore always behind the element in space and never catches up. $\square$
+
+<figure markdown>
+  ![The Rindler horizon](images/rel-rindler-horizon.svg){ .tex-fig width="360" }
+  <figcaption markdown="span">Figure 12.3. A rigid rod of proper length $L_0$ in Born rigid motion. All worldlines share the centre $(C, 0)$, and each line of simultaneity through it cuts the rod at the same length $L_0$. An element at distance $X$ has $a = c^2/X$. No signal from the shaded region $ct \ge x - C$, behind the horizon, reaches the rod.</figcaption>
+</figure>
+
+!!! info "Remark — black holes"
+    This is like the reason a signal from a black hole, whose gravity is so strong that not even light escapes, cannot reach us across its event horizon. According to general relativity, acceleration and the acceleration due to gravity cannot be distinguished from each other (the equivalence principle, §11), and the mathematical form of the two situations is exactly the same.

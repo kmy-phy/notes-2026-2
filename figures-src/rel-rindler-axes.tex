@@ -1,0 +1,23 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=1.1,>=latex,line cap=round]
+  % hyperbola (x - C)^2 - c^2 t^2 = X^2, centre at the origin of this picture, X = 1.5
+  \def\X{1.5}
+  \draw[->] (-0.6,0) -- (3.8,0) node[right]{$x$};
+  % light lines through the centre
+  \draw[dashed,black!60] (0,0) -- (3.0,3.0) node[above,black,font=\small]{$x - C = ct$};
+  \draw[dashed,black!60] (0,0) -- (2.4,-2.4);
+  % worldline
+  \draw[very thick,domain=-2.3:2.75,samples=80,variable=\t] plot ({sqrt(\X*\X+\t*\t)},{\t});
+  % event P = (x1, ct1), ct1 = 1.6, x1 = 2.1932
+  \coordinate (P) at (2.1932,1.6);
+  % tangent: time axis of the instantaneous rest frame, slope 1/beta = 1.3708
+  \draw[thick,->] (1.6096,0.8) -- (2.7768,2.4) node[above left,font=\small]{$ct'$};
+  % line of simultaneity = x' axis, through the centre, slope beta = 0.7295
+  \draw[thick,->] (0,0) -- (3.5,2.5533) node[right,font=\small]{$x'$};
+  \fill (P) circle (1.6pt) node[below right=1pt,font=\small]{$(x_1, ct_1)$};
+  \fill (0,0) circle (1.6pt) node[below left,font=\small,fill=white,inner sep=1pt]{$(C,0)$};
+\end{tikzpicture}
+\end{document}
